@@ -24,6 +24,9 @@ class GameStat < ApplicationRecord
     end
     
     save!
+    
+    # Check for new achievements
+    Achievement.check_and_award_achievements!(self)
   end
   
   def fail_task!

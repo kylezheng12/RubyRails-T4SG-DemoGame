@@ -7,6 +7,7 @@ class TasksController < ApplicationController
     @pending_count = Task.pending.count
     @game_stats = GameStat.current_stats
     @total_points = Task.completed.sum(&:points_value)
+    @achievements = Achievement.all.order(created_at: :desc)
   end
 
   def show
