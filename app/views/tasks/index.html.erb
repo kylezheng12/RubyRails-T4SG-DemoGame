@@ -1,115 +1,199 @@
-<div class="max-w-4xl mx-auto">
-  <div class="bg-white shadow-lg rounded-lg p-8">
-    <div class="flex justify-between items-center mb-8">
-      <h1 class="text-4xl font-bold text-gray-800">Task Manager</h1>
-      <%= link_to "New Task", new_task_path, 
-          class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200" %>
-    </div>
-
-    <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-      <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-lg shadow-md">
-        <div class="flex items-center">
-          <div class="flex-1">
-            <p class="text-blue-100 text-sm font-medium">Total Tasks</p>
-            <p class="text-3xl font-bold"><%= @tasks.count %></p>
-          </div>
-          <div class="text-blue-200">
-            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
+<div class="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+  <!-- Game Header -->
+  <div class="bg-black bg-opacity-30 backdrop-blur-sm border-b border-white border-opacity-20">
+    <div class="max-w-7xl mx-auto px-4 py-6">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+          <div class="text-4xl">🎮</div>
+          <div>
+            <h1 class="text-3xl font-bold text-white">Task Quest</h1>
+            <p class="text-blue-200">Level up by completing tasks!</p>
           </div>
         </div>
-      </div>
-
-      <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-lg shadow-md">
-        <div class="flex items-center">
-          <div class="flex-1">
-            <p class="text-green-100 text-sm font-medium">Completed</p>
-            <p class="text-3xl font-bold"><%= @completed_count %></p>
-          </div>
-          <div class="text-green-200">
-            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white p-6 rounded-lg shadow-md">
-        <div class="flex items-center">
-          <div class="flex-1">
-            <p class="text-orange-100 text-sm font-medium">Pending</p>
-            <p class="text-3xl font-bold"><%= @pending_count %></p>
-          </div>
-          <div class="text-orange-200">
-            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-            </svg>
-          </div>
-        </div>
+        <%= link_to new_task_path, 
+            class: "bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-105 transition duration-200 flex items-center space-x-2" do %>
+          <span>+</span>
+          <span>New Quest</span>
+        <% end %>
       </div>
     </div>
+  </div>
 
-    <!-- Tasks List -->
-    <% if @tasks.any? %>
-      <div class="space-y-4">
-        <% @tasks.each do |task| %>
-          <div class="bg-gray-50 border border-gray-200 rounded-lg p-6 hover:shadow-md transition duration-200 <%= 'opacity-60' if task.completed? %>">
-            <div class="flex items-start justify-between">
-              <div class="flex-1">
-                <div class="flex items-center space-x-3">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Player Stats Dashboard -->
+    <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 mb-8 border border-white border-opacity-20 shadow-2xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Level & Title -->
+        <div class="bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl p-6 text-center transform hover:scale-105 transition duration-300">
+          <div class="text-3xl mb-2">🏆</div>
+          <div class="text-white">
+            <div class="text-2xl font-bold"><%= @game_stats.level %></div>
+            <div class="text-sm opacity-90"><%= @game_stats.title %></div>
+          </div>
+        </div>
+
+        <!-- Total Points -->
+        <div class="bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl p-6 text-center transform hover:scale-105 transition duration-300">
+          <div class="text-3xl mb-2">⭐</div>
+          <div class="text-white">
+            <div class="text-2xl font-bold"><%= @total_points %></div>
+            <div class="text-sm opacity-90">Total Points</div>
+          </div>
+        </div>
+
+        <!-- Completed Quests -->
+        <div class="bg-gradient-to-br from-green-400 to-teal-500 rounded-xl p-6 text-center transform hover:scale-105 transition duration-300">
+          <div class="text-3xl mb-2">✅</div>
+          <div class="text-white">
+            <div class="text-2xl font-bold"><%= @completed_count %></div>
+            <div class="text-sm opacity-90">Quests Done</div>
+          </div>
+        </div>
+
+        <!-- Current Streak -->
+        <div class="bg-gradient-to-br from-red-400 to-pink-500 rounded-xl p-6 text-center transform hover:scale-105 transition duration-300">
+          <div class="text-3xl mb-2">🔥</div>
+          <div class="text-white">
+            <div class="text-2xl font-bold"><%= @game_stats.streak %></div>
+            <div class="text-sm opacity-90">Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <% unless @game_stats.level >= 50 %>
+        <div class="mt-8">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-white font-semibold">Progress to Level <%= @game_stats.level + 1 %></span>
+            <span class="text-white text-sm"><%= @game_stats.progress_to_next_level %>%</span>
+          </div>
+          <div class="bg-gray-700 rounded-full h-4 overflow-hidden">
+            <div class="bg-gradient-to-r from-yellow-400 to-orange-500 h-full rounded-full transition-all duration-1000 ease-out" 
+                 style="width: <%= @game_stats.progress_to_next_level %>%"></div>
+          </div>
+          <div class="text-center mt-2">
+            <span class="text-yellow-300 text-sm">
+              <%= @game_stats.points_needed_for_next_level %> points to <%= @game_stats.next_title %>
+            </span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Quest List -->
+    <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 border border-white border-opacity-20 shadow-2xl">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold text-white flex items-center">
+          <span class="mr-3">🗡️</span>
+          Your Quests
+        </h2>
+        <div class="text-white text-sm">
+          <%= @pending_count %> pending • <%= @completed_count %> completed
+        </div>
+      </div>
+
+      <% if @tasks.any? %>
+        <div class="space-y-4">
+          <% @tasks.each do |task| %>
+            <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-6 border border-white border-opacity-30 hover:bg-opacity-30 transition duration-300 transform hover:scale-102 <%= 'opacity-60' if task.completed? %>">
+              <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-4 flex-1">
+                  <!-- Quest Completion Button -->
                   <%= button_to toggle_task_path(task), method: :patch, 
-                      class: "focus:outline-none",
-                      title: task.completed? ? "Mark as pending" : "Mark as completed" do %>
-                    <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center <%= task.completed? ? 'bg-green-500 border-green-500' : 'border-gray-300' %>">
+                      class: "focus:outline-none transform hover:scale-110 transition duration-200",
+                      title: task.completed? ? "Mark as pending" : "Complete quest!" do %>
+                    <div class="w-8 h-8 rounded-full border-3 flex items-center justify-center <%= task.completed? ? 'bg-green-500 border-green-400 shadow-lg shadow-green-500/50' : 'border-yellow-400 hover:border-yellow-300' %>">
                       <% if task.completed? %>
-                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
                           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                         </svg>
+                      <% else %>
+                        <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
                       <% end %>
                     </div>
                   <% end %>
                   
+                  <!-- Quest Content -->
                   <div class="flex-1">
-                    <h3 class="text-lg font-semibold text-gray-800 <%= 'line-through text-gray-500' if task.completed? %>">
-                      <%= task.title %>
-                    </h3>
-                    <p class="text-gray-600 mt-1 <%= 'line-through text-gray-400' if task.completed? %>">
+                    <div class="flex items-center space-x-3 mb-2">
+                      <h3 class="text-xl font-bold text-white <%= 'line-through text-gray-400' if task.completed? %>">
+                        <%= task.title %>
+                      </h3>
+                      <!-- Difficulty Badge -->
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                        <%= case task.difficulty_color
+                            when 'green' then 'bg-green-100 text-green-800'
+                            when 'yellow' then 'bg-yellow-100 text-yellow-800'
+                            when 'orange' then 'bg-orange-100 text-orange-800'
+                            when 'red' then 'bg-red-100 text-red-800'
+                            end %>">
+                        <%= task.difficulty_level %>
+                      </span>
+                      <!-- Points Value -->
+                      <% if task.completed? %>
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800">
+                          +<%= task.points_value %> ⭐
+                        </span>
+                      <% end %>
+                    </div>
+                    
+                    <p class="text-gray-200 mb-3 <%= 'line-through text-gray-500' if task.completed? %>">
                       <%= task.description %>
                     </p>
-                    <p class="text-sm text-gray-400 mt-2">
-                      Created <%= time_ago_in_words(task.created_at) %> ago
-                    </p>
+                    
+                    <div class="flex items-center space-x-4 text-sm text-gray-300">
+                      <span>📅 <%= time_ago_in_words(task.created_at) %> ago</span>
+                      <% unless task.completed? %>
+                        <span class="text-yellow-300 font-semibold">Reward: +<%= task.points_value %> points</span>
+                      <% end %>
+                    </div>
                   </div>
                 </div>
-              </div>
-              
-              <div class="flex space-x-2 ml-4">
-                <%= link_to "View", task, 
-                    class: "text-blue-600 hover:text-blue-800 text-sm font-medium" %>
-                <%= link_to "Edit", edit_task_path(task), 
-                    class: "text-green-600 hover:text-green-800 text-sm font-medium" %>
-                <%= button_to "Delete", task, method: :delete, 
-                    confirm: "Are you sure?",
-                    class: "text-red-600 hover:text-red-800 text-sm font-medium" %>
+                
+                <!-- Action Buttons -->
+                <div class="flex space-x-2 ml-4">
+                  <%= link_to "View", task, 
+                      class: "text-blue-300 hover:text-blue-200 text-sm font-medium px-3 py-1 rounded-lg bg-blue-500 bg-opacity-20 hover:bg-opacity-30 transition duration-200" %>
+                  <%= link_to "Edit", edit_task_path(task), 
+                      class: "text-green-300 hover:text-green-200 text-sm font-medium px-3 py-1 rounded-lg bg-green-500 bg-opacity-20 hover:bg-opacity-30 transition duration-200" %>
+                  <%= button_to "Delete", task, method: :delete, 
+                      confirm: "Are you sure you want to abandon this quest?",
+                      class: "text-red-300 hover:text-red-200 text-sm font-medium px-3 py-1 rounded-lg bg-red-500 bg-opacity-20 hover:bg-opacity-30 transition duration-200" %>
+                </div>
               </div>
             </div>
-          </div>
-        <% end %>
-      </div>
-    <% else %>
-      <div class="text-center py-12">
-        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-        </svg>
-        <h3 class="mt-2 text-sm font-medium text-gray-900">No tasks</h3>
-        <p class="mt-1 text-sm text-gray-500">Get started by creating a new task.</p>
-        <div class="mt-6">
-          <%= link_to "New Task", new_task_path, 
-              class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+          <% end %>
         </div>
-      </div>
-    <% end %>
+      <% else %>
+        <!-- Empty State -->
+        <div class="text-center py-16">
+          <div class="text-8xl mb-6">🗺️</div>
+          <h3 class="text-2xl font-bold text-white mb-4">No Quests Available</h3>
+          <p class="text-gray-300 mb-8">Start your adventure by creating your first quest!</p>
+          <%= link_to "Create First Quest", new_task_path, 
+              class: "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full text-white bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 transform hover:scale-105 transition duration-200" %>
+        </div>
+      <% end %>
+    </div>
   </div>
+
+  <!-- Floating Elements for Extra Game Feel -->
+  <div class="fixed top-20 right-10 text-6xl opacity-20 animate-bounce">⭐</div>
+  <div class="fixed bottom-20 left-10 text-4xl opacity-30 animate-pulse">🎯</div>
+  <div class="fixed top-1/2 left-5 text-3xl opacity-25 animate-ping">💎</div>
 </div>
+
+<style>
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .hover\:scale-102:hover {
+    transform: scale(1.02);
+  }
+</style>

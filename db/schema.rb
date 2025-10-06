@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_06_174329) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_06_175301) do
+  create_table "game_stats", force: :cascade do |t|
+    t.integer "total_points"
+    t.integer "level"
+    t.integer "tasks_completed"
+    t.integer "streak"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "tasks", force: :cascade do |t|
     t.string "title"
     t.text "description"

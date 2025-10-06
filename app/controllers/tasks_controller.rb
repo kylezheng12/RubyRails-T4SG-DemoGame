@@ -5,6 +5,8 @@ class TasksController < ApplicationController
     @tasks = Task.all.order(created_at: :desc)
     @completed_count = Task.completed.count
     @pending_count = Task.pending.count
+    @game_stats = GameStat.current_stats
+    @total_points = Task.completed.sum(&:points_value)
   end
 
   def show
@@ -41,8 +43,27 @@ class TasksController < ApplicationController
   end
 
   def toggle
+    was_completed = @task.completed?
     @task.toggle!
-    redirect_to tasks_path, notice: "Task marked as #{@task.completed? ? 'completed' : 'pending'}."
+    
+    if @task.completed? && !was_completed
+      # Task was just completed - award points
+      points = @task.points_value
+      @game_stats = GameStat.current_stats
+      old_level = @game_stats.level
+      @game_stats.complete_task!(points)
+      
+      level_up = @game_stats.level > old_level
+      redirect_to tasks_path, notice: "🎉 Task completed! +#{points} points!#{level_up ? ' LEVEL UP!' : ''}"
+    elsif !@task.completed? && was_completed
+      # Task was uncompleted - remove points
+      @game_stats = GameStat.current_stats
+      @game_stats.fail_task!
+      
+      redirect_to tasks_path, notice: "Task marked as pending. Streak reset!"
+    else
+      redirect_to tasks_path, notice: "Task marked as #{@task.completed? ? 'completed' : 'pending'}."
+    end
   end
 
   private
