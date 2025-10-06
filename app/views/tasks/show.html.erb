@@ -1,0 +1,62 @@
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white shadow-lg rounded-lg p-8">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Task Details</h1>
+      <%= link_to "Back to Tasks", tasks_path, 
+          class: "text-gray-600 hover:text-gray-800 font-medium" %>
+    </div>
+
+    <div class="space-y-6">
+      <div class="flex items-center space-x-4">
+        <%= button_to toggle_task_path(@task), method: :patch, 
+            class: "focus:outline-none",
+            title: @task.completed? ? "Mark as pending" : "Mark as completed" do %>
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center <%= @task.completed? ? 'bg-green-500 border-green-500' : 'border-gray-300' %>">
+            <% if @task.completed? %>
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            <% end %>
+          </div>
+        <% end %>
+        
+        <div class="flex-1">
+          <h2 class="text-2xl font-bold text-gray-800 <%= 'line-through text-gray-500' if @task.completed? %>">
+            <%= @task.title %>
+          </h2>
+          <p class="text-sm text-gray-500 mt-1">
+            Status: 
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= @task.completed? ? 'bg-green-100 text-green-800' : 'bg-orange-100 text-orange-800' %>">
+              <%= @task.completed? ? 'Completed' : 'Pending' %>
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-3">Description</h3>
+        <p class="text-gray-700 <%= 'line-through text-gray-400' if @task.completed? %>">
+          <%= @task.description %>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
+        <div>
+          <span class="font-medium">Created:</span>
+          <%= @task.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+        </div>
+        <div>
+          <span class="font-medium">Last Updated:</span>
+          <%= @task.updated_at.strftime("%B %d, %Y at %I:%M %p") %>
+        </div>
+      </div>
+
+      <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
+        <%= link_to "Edit Task", edit_task_path(@task), 
+            class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200" %>
+        <%= link_to "Back to Tasks", tasks_path, 
+            class: "bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg transition duration-200" %>
+      </div>
+    </div>
+  </div>
+</div>
